@@ -154,12 +154,12 @@ export default function Footer() {
               <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-purple-200">
                 {col.titulo}
               </h3>
-              <ul className="space-y-2.5">
+              <ul>
                 {col.enlaces.map((e) => (
                   <li key={e.texto}>
                     <Link
                       href={e.href}
-                      className="text-sm text-purple-100/75 transition-colors hover:text-white"
+                      className="inline-flex min-h-11 items-center text-sm text-purple-100/75 transition-colors hover:text-white"
                     >
                       {e.texto}
                     </Link>
@@ -174,24 +174,24 @@ export default function Footer() {
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-purple-200">
               Contacto
             </h3>
-            <ul className="space-y-3 text-sm text-purple-100/75">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-purple-300" />
+            <ul className="space-y-1 text-sm text-purple-100/75">
+              <li className="flex min-h-11 items-center gap-2.5">
+                <MapPin className="h-4 w-4 shrink-0 text-purple-300" />
                 {MARCA.ciudad}, {MARCA.provincia}, {MARCA.pais}
               </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-purple-300" />
-                <a href={`mailto:${EMAIL_PUBLICO}`} className="break-all transition-colors hover:text-white">
+              <li className="flex min-h-11 items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-purple-300" />
+                <a href={`mailto:${EMAIL_PUBLICO}`} className="inline-flex min-h-11 items-center break-all transition-colors hover:text-white">
                   {EMAIL_PUBLICO}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-purple-300" />
+              <li className="flex min-h-11 items-center gap-2.5">
+                <Instagram className="h-4 w-4 shrink-0 text-purple-300" />
                 <a
                   href={MARCA.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center transition-colors hover:text-white"
                 >
                   {MARCA.instagram}
                 </a>
@@ -201,13 +201,13 @@ export default function Footer() {
                 página de contacto. Es por donde entran de verdad los pedidos
                 personalizados, así que ahora está en todas las páginas.
               */}
-              <li className="flex items-start gap-2.5">
-                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-purple-300" />
+              <li className="flex min-h-11 items-center gap-2.5">
+                <MessageCircle className="h-4 w-4 shrink-0 text-purple-300" />
                 <a
                   href={enlaceWhatsapp()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center transition-colors hover:text-white"
                 >
                   +{WHATSAPP}
                 </a>
@@ -215,7 +215,7 @@ export default function Footer() {
             </ul>
             <Link
               href="/contact"
-              className="mt-5 inline-flex items-center rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+              className="mt-5 inline-flex items-center rounded-full bg-white/10 min-h-11 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
             >
               Escríbenos
             </Link>
@@ -229,13 +229,13 @@ export default function Footer() {
           <div className="flex gap-6">
             <Link
               href="/privacy-policy"
-              className="text-sm text-purple-100/70 transition-colors hover:text-white hover:underline"
+              className="inline-flex min-h-11 items-center text-sm text-purple-100/70 transition-colors hover:text-white"
             >
               Política de privacidad
             </Link>
             <Link
               href="/terms-of-service"
-              className="text-sm text-purple-100/70 transition-colors hover:text-white hover:underline"
+              className="inline-flex min-h-11 items-center text-sm text-purple-100/70 transition-colors hover:text-white"
             >
               Términos de servicio
             </Link>

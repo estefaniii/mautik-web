@@ -210,7 +210,7 @@ export default function HomePage() {
                 <Button
                   asChild
                   size="lg"
-                  className="h-12 w-full rounded-full border border-white/55 bg-white/25 text-base font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_28px_rgba(24,10,48,0.28)] backdrop-blur-xl backdrop-saturate-150 transition hover:bg-white/35 sm:w-auto sm:px-8 dark:border-white/55 dark:bg-white/25 dark:text-white dark:hover:bg-white/35"
+                  className="h-12 w-full rounded-full border border-white bg-white text-base font-semibold text-purple-950 transition hover:bg-purple-50 sm:w-auto sm:px-8 dark:border-white dark:bg-white dark:text-purple-950 dark:hover:bg-purple-50"
                 >
                   <Link href="/about">Nuestra Historia</Link>
                 </Button>
@@ -247,7 +247,7 @@ export default function HomePage() {
             escondido en móvil.
           */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-1/2 px-4">
-            <div className="pointer-events-auto relative mx-auto max-w-4xl rounded-3xl border border-white/60 bg-white/85 p-2.5 shadow-[0_18px_50px_rgba(24,10,48,0.22)] backdrop-blur-xl sm:p-4 dark:border-white/10 dark:bg-card/85">
+            <div className="pointer-events-auto relative mx-auto max-w-4xl rounded-3xl border border-purple-100 bg-white p-2.5 shadow-[0_18px_50px_rgba(24,10,48,0.22)] sm:p-4 dark:border-white/10 dark:bg-card">
               <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <span className="hidden shrink-0 pl-2 pr-1 text-xs font-semibold uppercase tracking-wide text-purple-900/70 lg:block dark:text-purple-100/70">
                   Busca por
@@ -263,14 +263,14 @@ export default function HomePage() {
                   <Link
                     key={c.slug}
                     href={`/shop/${c.slug}`}
-                    className="shrink-0 rounded-full border border-purple-100 bg-white px-4 py-2 text-sm font-medium text-purple-900 transition hover:border-purple-300 hover:bg-purple-50 dark:border-white/10 dark:bg-white/5 dark:text-purple-50 dark:hover:bg-white/10"
+                    className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-purple-100 bg-white px-4 py-2 text-sm font-medium text-purple-900 transition hover:border-purple-300 hover:bg-purple-50 dark:border-white/10 dark:bg-white/5 dark:text-purple-50 dark:hover:bg-white/10"
                   >
                     {c.nombre}
                   </Link>
                 ))}
                 <Link
                   href="/shop"
-                  className="ml-auto flex shrink-0 items-center gap-1 rounded-full bg-purple-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-purple-950 dark:bg-white dark:text-purple-950 dark:hover:bg-purple-50"
+                  className="ml-auto flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-purple-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-purple-950 dark:bg-white dark:text-purple-950 dark:hover:bg-purple-50"
                 >
                   Ver todo <ArrowRight className="h-4 w-4" />
                 </Link>

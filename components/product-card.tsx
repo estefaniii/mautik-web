@@ -221,7 +221,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           disabled={agotado}
           title={agotado ? "Agotado" : "Añadir al carrito"}
           aria-label={agotado ? `${product.name}: agotado` : `Añadir ${product.name} al carrito`}
-          className="absolute right-2 top-2 z-20 grid h-8 w-8 place-items-center rounded-full bg-white/95 text-purple-900 shadow-md backdrop-blur transition hover:scale-105 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 sm:right-3 sm:top-3 sm:h-10 sm:w-10 dark:bg-purple-950/85 dark:text-purple-50 dark:hover:bg-purple-950"
+          className="absolute right-2 top-2 z-20 grid h-11 w-11 place-items-center rounded-full border border-purple-100 bg-white text-purple-900 shadow-md transition hover:scale-105 hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-40 sm:right-3 sm:top-3 dark:border-white/10 dark:bg-purple-950 dark:text-purple-50 dark:hover:bg-purple-950"
         >
           <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </button>

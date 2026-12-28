@@ -25,6 +25,8 @@ const nextConfig = {
 		// generar variantes que nadie pide.
 		deviceSizes: [640, 768, 1024, 1280, 1536, 1920],
 		imageSizes: [64, 128, 256, 384],
+		// Calidad 80 en fotos de producto y hero: a 75 el tejido se veía blando en celular.
+		qualities: [75, 80],
 		// Un mes de caché en el optimizador: las fotos de artesanía no cambian.
 		minimumCacheTTL: 2678400,
 	},

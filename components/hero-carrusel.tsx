@@ -71,6 +71,7 @@ export default function HeroCarrusel({ fotos }: { fotos: FotoHero[] }) {
           aria-hidden={i !== 0}
           fill
           sizes="100vw"
+          quality={80}
           /*
             El encuadre cambia con la pantalla. En vertical la pieza queda
             arriba (`object-top`), que es donde hay foto libre: si se centra,

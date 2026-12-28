@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Young_Serif, Instrument_Sans } from "next/font/google"
 import "./globals.css"
 import { SkipLinks } from "@/components/ui/accessibility"
 import { Toaster } from "@/components/ui/toaster"
@@ -10,7 +10,9 @@ import ClientProviders from "./client-providers"
 import { grafo, negocioLocal, sitioWeb } from "@/lib/seo/structured-data"
 import { sitioUrl } from "@/lib/site-url"
 
-const inter = Inter({ subsets: ["latin"] })
+// Young Serif (titulares, serif recta y cálida) + Instrument Sans (texto).
+const tituloFont = Young_Serif({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-titulo" })
+const textoFont = Instrument_Sans({ subsets: ["latin"], display: "swap", variable: "--font-texto" })
 
 export const metadata: Metadata = {
   title: "Mautik - Hecho a Mano & Selección Especial",
@@ -149,7 +151,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={inter.className}>
+      <body className={`${textoFont.variable} ${tituloFont.variable} ${textoFont.className}`}>
         <ClientProviders>
           <div className="min-h-screen flex flex-col">
             <SkipLinks />

@@ -167,6 +167,7 @@ export default function LazyImage({
         onError={handleError}
         priority={priority}
         unoptimized={sinOptimizar || undefined}
+        quality={80}
         // Sin priority, next/image usa loading="lazy" nativo del navegador.
         // Sin `sizes`, con `fill` Next sirve una resolución al azar; este
         // default cubre la grilla y lo sobreescribe quien pase su propio sizes.

@@ -320,7 +320,7 @@ export default function Navbar() {
     <header
       id="main-navigation"
       role="banner"
-      className={`navbar-superficie fixed inset-x-0 top-0 z-50 h-16 w-full border-b border-gray-200/50 backdrop-blur-xl transition-shadow duration-300 dark:border-white/10 ${
+      className={`navbar-superficie fixed inset-x-0 top-0 z-50 h-16 w-full border-b border-gray-200/50 transition-shadow duration-300 dark:border-white/10 ${
         isScrolled ? "shadow-[0_4px_24px_rgba(24,10,48,0.12)]" : "shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
       }`}
     >
@@ -337,7 +337,7 @@ export default function Navbar() {
             Va el círculo + la palabra porque a 36px la tipografía de dentro
             del círculo no se alcanza a leer; juntos funcionan como firma.
           */}
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+          <Link href="/" className="group flex min-h-11 shrink-0 items-center gap-2.5">
             <Image
               src="/logo-marca.png"
               alt="Mautik"
@@ -376,7 +376,7 @@ export default function Navbar() {
                 {showCategories ? <ChevronUp className="ml-1 h-4 w-4" /> : <ChevronDown className="ml-1 h-4 w-4" />}
               </button>
               {showCategories && (
-                <div id="navbar-categories-menu" className="absolute left-0 mt-2 w-56 bg-white/95 dark:bg-background/95 backdrop-blur-xl rounded-xl shadow-xl border border-gray-200/50 dark:border-white/15 py-2 z-20 animate-fade-in">
+                <div id="navbar-categories-menu" className="absolute left-0 mt-2 w-56 bg-white dark:bg-background rounded-xl shadow-xl border border-gray-200/50 dark:border-white/15 py-2 z-20 animate-fade-in">
                   {categories.map((cat) => (
                     <Link key={cat.name} href={cat.href} className="block px-4 py-2 text-gray-700 dark:text-purple-50 hover:bg-purple-50 dark:hover:bg-purple-800/30 hover:text-purple-800 dark:hover:text-purple-200 rounded transition-colors">{cat.name}</Link>
                   ))}

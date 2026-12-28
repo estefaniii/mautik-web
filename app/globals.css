@@ -111,7 +111,8 @@
 
 /* Custom fonts */
 .font-display {
-	font-family: 'Playfair Display', serif;
+	font-family: var(--font-titulo), Georgia, serif;
+	font-synthesis-weight: none;
 }
 
 .brand-name {
@@ -310,13 +311,13 @@ html.cambiando-tema *::after {
    Tailwind porque el valor arbitrario `dark:bg-[hsl(265_32%_6%_/_0.92)]` no se
    generaba (los / y % dentro del valor no los detecta el escáner). */
 .navbar-superficie {
-	background-color: rgb(255 255 255 / 0.9);
+	background-color: rgb(255 255 255);
 }
 html.dark .navbar-superficie {
 	/* `!important` a conciencia. Verifiqué que html tiene .dark, que el elemento
 	   lleva la clase y que el selector matchea, y aun así ganaba la regla clara.
 	   Es un solo elemento y no vale seguir peleando con la cascada acá. */
-	background-color: hsl(265 32% 6% / 0.92) !important;
+	background-color: hsl(265 32% 6%) !important;
 }
 /*
  * Acá había ocho reglas con selectores de atributo (`[class*="dark:bg-gray-900"]`)
