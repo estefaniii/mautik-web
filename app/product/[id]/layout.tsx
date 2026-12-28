@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { productoServidor } from "@/lib/producto-servidor";
 import {
   producto as productoJsonLd,
   migasDePan,
@@ -29,24 +30,7 @@ interface Props {
 
 /** Trae solo lo que hace falta para el SEO. Si falla, no rompe la página. */
 async function traerProducto(id: string) {
-  try {
-    return await prisma.product.findUnique({
-      where: { id },
-      select: {
-        id: true,
-        name: true,
-        description: true,
-        price: true,
-        images: true,
-        category: true,
-        sku: true,
-        stock: true,
-        discount: true,
-      },
-    });
-  } catch {
-    return null;
-  }
+  return productoServidor(id);
 }
 
 const recorta = (s: string, n: number) =>

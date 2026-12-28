@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 /*
   Colección destacada, reescrita entera.
@@ -65,11 +65,7 @@ export default function FeaturedCollection() {
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           {/* Texto */}
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-purple-900 dark:bg-white/10 dark:text-purple-100">
-              <Sparkles className="h-3.5 w-3.5" />
-              Colección de personajes
-            </span>
-            <h2 className="font-display mt-4 text-3xl font-bold text-purple-900 dark:text-purple-100 sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-purple-900 dark:text-purple-100 sm:text-4xl">
               Los personajes que te
               <br className="hidden sm:block" /> gustan, tejidos a mano
             </h2>

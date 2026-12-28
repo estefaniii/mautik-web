@@ -5,11 +5,12 @@ import HeroCarrusel from "@/components/hero-carrusel"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import ProductCard from "@/components/product-card"
 import FeaturedCollection from "@/components/featured-collection"
 import { CategoryShowcase } from "@/components/category-showcase"
-import { ArrowRight, Sparkles, Star, Truck } from "lucide-react"
+import { ArrowRight, Truck } from "lucide-react"
+import Revelar from "@/components/revelar"
+import TallerYEncargos from "@/components/taller-encargos"
 import type { Product } from "@/types/product"
 
 // Tipo para productos de la API
@@ -152,18 +153,13 @@ export default function HomePage() {
                 el morado de la marca, se lee igual sobre cualquiera de las
                 cuatro fotos y no depende de lo que tenga detrás.
               */}
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-purple-950/30 [text-shadow:none] sm:text-sm">
-                <Sparkles size={14} className="shrink-0" />
-                Hecho a mano en Panamá
-              </span>
-
               {/*
                 Un solo h1. Antes eran un h1 ("Mautik") y un h2 con el lema,
                 que competían por el mismo lugar en la jerarquía. El lema ahora
                 va dentro del h1: para un buscador la portada dice qué vende,
                 no solo cómo se llama.
               */}
-              <h1 className="mt-5 text-5xl font-bold leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="text-5xl font-bold leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
                 Mautik
                 <span className="mt-2.5 block text-xl font-semibold leading-snug text-purple-50 sm:text-2xl lg:text-3xl">
                   Artesanías tejidas a mano, una por una
@@ -192,7 +188,7 @@ export default function HomePage() {
                   className="h-12 w-full rounded-full border border-purple-400/40 bg-purple-700 text-base font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_28px_rgba(24,10,48,0.35)] transition hover:bg-purple-800 sm:w-auto sm:px-8"
                 >
                   <Link href="/shop">
-                    Explorar Colección <ArrowRight className="ml-2 h-4 w-4" />
+                    Ver la tienda <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 {/*
@@ -212,7 +208,7 @@ export default function HomePage() {
                   size="lg"
                   className="h-12 w-full rounded-full border border-white bg-white text-base font-semibold text-purple-950 transition hover:bg-purple-50 sm:w-auto sm:px-8 dark:border-white dark:bg-white dark:text-purple-950 dark:hover:bg-purple-50"
                 >
-                  <Link href="/about">Nuestra Historia</Link>
+                  <Link href="/about">Nuestra historia</Link>
                 </Button>
               </div>
 
@@ -249,9 +245,6 @@ export default function HomePage() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-1/2 px-4">
             <div className="pointer-events-auto relative mx-auto max-w-4xl rounded-3xl border border-purple-100 bg-white p-2.5 shadow-[0_18px_50px_rgba(24,10,48,0.22)] sm:p-4 dark:border-white/10 dark:bg-card">
               <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <span className="hidden shrink-0 pl-2 pr-1 text-xs font-semibold uppercase tracking-wide text-purple-900/70 lg:block dark:text-purple-100/70">
-                  Busca por
-                </span>
                 {[
                   { slug: "crochet", nombre: "Crochet" },
                   { slug: "pulseras", nombre: "Pulseras" },
@@ -292,19 +285,22 @@ export default function HomePage() {
               concreto y además habla de "seleccionar", que es lo contrario de
               lo que hace Mautik. Acá se teje.
             */}
-            <div className="mb-12 text-center sm:mb-14">
-              <Badge className="mb-4 border-none bg-purple-100 text-purple-800 dark:bg-white/10 dark:text-purple-200">
-                <Star size={14} className="mr-1" />
-                Lo que más se pide
-              </Badge>
-              <h2 className="font-display mb-4 text-3xl font-bold text-purple-900 dark:text-purple-100 md:text-4xl lg:text-5xl">
-                Piezas Destacadas
-              </h2>
-              <p className="mx-auto max-w-xl text-lg leading-relaxed text-gray-600 dark:text-purple-100/80">
-                Lo que más sale del taller. Todo está hecho y listo para enviar, salvo
-                que quieras el tuyo en otros colores.
-              </p>
-            </div>
+            <Revelar className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-purple-900 dark:text-purple-100 md:text-4xl lg:text-5xl">
+                  Lo más pedido
+                </h2>
+                <p className="mt-3 max-w-md text-base leading-relaxed text-gray-600 dark:text-purple-100/80 sm:text-lg">
+                  Hecho y listo para enviar, o en tus colores si lo pides.
+                </p>
+              </div>
+              <Link
+                href="/shop"
+                className="inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-purple-800 hover:text-purple-950 dark:text-purple-200 dark:hover:text-white md:self-auto"
+              >
+                Ver todo <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Revelar>
 
             {loading ? (
               <div className="mb-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
@@ -336,6 +332,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Cómo nace una pieza, quién la teje y cómo se encarga */}
+        <TallerYEncargos />
 
         {/* Featured Collection */}
         <FeaturedCollection />

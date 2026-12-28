@@ -139,12 +139,33 @@ export function producto(p: ProductoSeo) {
         : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": `${SITIO.url}/#tienda` },
+      /*
+        Envío y devoluciones con los datos reales de la tienda, para que Google
+        pueda mostrar la ficha como resultado de comercio:
+        · Uno Express a los destinos principales: $6.50 (lib/shipping.ts).
+        · Las piezas en stock salen en 1 a 3 días hábiles (preguntas frecuentes).
+        · Devolución en 14 días, el envío de vuelta lo paga la clienta
+          (términos y condiciones).
+      */
       shippingDetails: {
         "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: "6.50", currency: "USD" },
         shippingDestination: {
           "@type": "DefinedRegion",
           addressCountry: "PA",
         },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "PA",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnShippingFees",
       },
     },
   };

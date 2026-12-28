@@ -203,19 +203,32 @@
 }
 
 /* El menú móvil entra desde la derecha (ver components/navbar.tsx) */
+/* Drawer a pantalla completa como el de Luma: entra entero desde el borde
+   con la curva de panel de celular, y el velo de atrás se funde. */
 @keyframes slide-in-right {
 	from {
-		opacity: 0;
-		transform: translateX(40px);
+		transform: translateX(100%);
 	}
 	to {
-		opacity: 1;
 		transform: none;
 	}
 }
 
 .animate-slide-in-right {
-	animation: slide-in-right 0.32s cubic-bezier(0.4, 0, 0.2, 1) both;
+	animation: slide-in-right 0.38s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes velo-entra {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+.animate-velo {
+	animation: velo-entra 0.25s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-slide-in-right { animation: velo-entra 0.15s linear both; }
+	.animate-velo { animation: none; }
 }
 
 /* Animación slide-in para menú mobile */
@@ -476,4 +489,49 @@ html.dark .navbar-superficie {
 
 .dark .badge:hover {
 	background-color: hsl(265 60% 58% / 0.28);
+}
+
+/* ── Movimiento de la tienda (28-dic-2026) ─────────────────────────────
+ * Solo transform y opacity. Curva de entrada cubic-bezier(.23,1,.32,1).
+ */
+.visor-foto {
+	transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+	will-change: transform;
+}
+
+/* Aparece al entrar en pantalla (componente Revelar). Sin JS, se ve igual. */
+.revelar {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 700ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.revelar.visto {
+	opacity: 1;
+	transform: none;
+}
+
+/* Desplegables de la ficha: la flecha gira, el contenido entra suave. */
+.desplegable summary::-webkit-details-marker { display: none; }
+.desplegable summary svg { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.desplegable[open] summary svg { transform: rotate(180deg); }
+.desplegable[open] > div { animation: desplegar-entra 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes desplegar-entra {
+	from { opacity: 0; transform: translateY(-6px); }
+	to { opacity: 1; transform: none; }
+}
+
+/* Botón de carrito: confirma con un pequeño pulso al añadir. */
+.boton-anadido { animation: boton-anadido 380ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes boton-anadido {
+	0% { transform: scale(1); }
+	40% { transform: scale(0.96); }
+	100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.visor-foto,
+	.desplegable summary svg { transition: none; }
+	.revelar { transform: none; transition: opacity 200ms linear; }
+	.desplegable[open] > div,
+	.boton-anadido { animation: none; }
 }

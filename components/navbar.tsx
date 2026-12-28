@@ -666,7 +666,7 @@ export default function Navbar() {
     */}
     {mobileMenuOpen && (
       <div
-        className="fixed inset-0 z-[60] h-[100dvh] w-screen bg-purple-950/45 backdrop-blur-[2px] dark:bg-black/65"
+        className="animate-velo fixed inset-0 z-[60] h-[100dvh] w-screen bg-purple-950/50 dark:bg-black/65"
         onClick={() => setMobileMenuOpen(false)}
       >
         <nav
