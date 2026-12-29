@@ -23,7 +23,7 @@ export default function TallerYEncargos() {
               src="/taller-canasta.webp"
               alt="Amigurumis de Mautik en una canasta: oso con gorro, panda, vaquita y husky tejidos a mano"
               fill
-              quality={82}
+              quality={80}
               sizes="(max-width: 768px) 100vw, 45vw"
               className="object-cover"
             />

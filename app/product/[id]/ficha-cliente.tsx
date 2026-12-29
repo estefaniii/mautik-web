@@ -595,8 +595,8 @@ export default function FichaCliente({ productId, inicial }: FichaProps) {
                     <div className="text-xs text-red-500 mb-2">{stockMessage}</div>
                   )}
 
-                  {/* Action Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-3">
+                  {/* Action Buttons: lado a lado solo cuando la columna tiene ancho (lg) */}
+                  <div className="flex flex-col gap-3 lg:flex-row">
                     <Button
                       onClick={handleAddToCartWithStockCheck}
                       className={`h-12 flex-1 rounded-full bg-purple-800 text-base hover:bg-purple-900 ${anadido ? "boton-anadido" : ""}`}

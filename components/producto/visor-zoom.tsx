@@ -93,7 +93,7 @@ export default function VisorZoom({
         alt={alt}
         fill
         priority={indice === 0}
-        quality={85}
+        quality={80}
         sizes="(max-width: 768px) 100vw, 50vw"
         className="visor-foto object-cover"
         style={{ transformOrigin: origen, transform: zoom ? "scale(2.2)" : "scale(1)" }}
@@ -106,8 +106,8 @@ export default function VisorZoom({
           alt=""
           aria-hidden
           fill
-          quality={90}
-          sizes="1200px"
+          quality={80}
+          sizes="1280px"
           className="visor-foto pointer-events-none object-cover"
           style={{ transformOrigin: origen, transform: zoom ? "scale(2.2)" : "scale(1)" }}
           draggable={false}
