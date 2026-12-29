@@ -226,14 +226,14 @@ export default function AboutPage() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-4xl rounded-3xl bg-purple-900 px-6 py-14 text-center dark:bg-[hsl(265_35%_16%)] sm:px-12">
             <h2 className="font-display mb-4 text-3xl font-bold text-white">
-              ¿Buscás algo en particular?
+              ¿Buscas algo en particular?
             </h2>
             <p className="mx-auto mb-8 max-w-xl text-lg text-white/80">
               Si quieres una pieza en tus colores, con tu inicial o de un personaje
               que no está en la tienda, escríbenos y lo tejemos.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button size="lg" className="rounded-full bg-white px-8 text-purple-900 hover:bg-purple-100" asChild>
+              <Button size="lg" className="rounded-full bg-white px-8 text-purple-900 hover:bg-purple-100 dark:!bg-[hsl(265_60%_78%)] dark:!text-[hsl(265_40%_12%)] dark:hover:!bg-[hsl(265_60%_86%)]" asChild>
                 <Link href="/shop">Explorar la tienda</Link>
               </Button>
               <Button
