@@ -27,6 +27,9 @@ export default function VisorZoom({
   const inicioX = useRef<number | null>(null)
   const [zoom, setZoom] = useState(false)
   const [origen, setOrigen] = useState("50% 50%")
+  // La versión grande solo se pide la primera vez que alguien acerca: no pesa en la carga.
+  const [hd, setHd] = useState(false)
+  if (zoom && !hd) setHd(true)
 
   const mover = (e: React.PointerEvent) => {
     const r = caja.current?.getBoundingClientRect()
@@ -96,6 +99,20 @@ export default function VisorZoom({
         style={{ transformOrigin: origen, transform: zoom ? "scale(2.2)" : "scale(1)" }}
         draggable={false}
       />
+      {hd && (
+        <Image
+          key={`hd-${fotos[indice]}`}
+          src={fotos[indice] || "/placeholder.jpg"}
+          alt=""
+          aria-hidden
+          fill
+          quality={90}
+          sizes="1200px"
+          className="visor-foto pointer-events-none object-cover"
+          style={{ transformOrigin: origen, transform: zoom ? "scale(2.2)" : "scale(1)" }}
+          draggable={false}
+        />
+      )}
 
       {total > 1 && (
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center gap-1.5" aria-hidden>
