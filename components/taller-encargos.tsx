@@ -94,7 +94,7 @@ export default function TallerYEncargos() {
                   href={enlaceWhatsapp("¡Hola Mautik! Quiero un encargo personalizado: ")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 font-semibold text-purple-950 transition-colors hover:bg-purple-50"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#F3E8FF] px-7 font-semibold text-[#2E1065] transition-colors hover:bg-[#E9D5FF]"
                 >
                   <MessageCircle className="h-4 w-4" /> Pedir por WhatsApp
                 </a>

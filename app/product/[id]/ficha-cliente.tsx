@@ -446,7 +446,7 @@ export default function FichaCliente({ productId, inicial }: FichaProps) {
                   }
                 >
                   {product.isNew && (
-                    <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-purple-900">Nuevo</span>
+                    <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#F3E8FF] px-3 py-1 text-xs font-semibold text-[#2E1065]">Nuevo</span>
                   )}
                   {(product.discount ?? 0) > 0 && (
                     <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white">-{product.discount ?? 0}%</span>
