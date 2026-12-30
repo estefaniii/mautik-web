@@ -49,6 +49,16 @@ const nextConfig = {
 	  cualquiera puede meter el checkout de Mautik dentro de un iframe en otra
 	  página y poner botones falsos encima (clickjacking).
 	*/
+	// Lo que la gente escribe a mano en español.
+	async redirects() {
+		return [
+			{ source: '/carrito', destination: '/cart', permanent: false },
+			{ source: '/tienda', destination: '/shop', permanent: false },
+			{ source: '/productos', destination: '/shop', permanent: false },
+			{ source: '/contacto', destination: '/contact', permanent: false },
+			{ source: '/nosotros', destination: '/about', permanent: false },
+		];
+	},
 	async headers() {
 		return [
 			{
